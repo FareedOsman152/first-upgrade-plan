@@ -25,7 +25,7 @@ A ⚪ line is one paragraph and one sentence written in your own words. That's i
 
 ### Scope 1 · C# in depth
 
-#### 1.1 Type system & memory
+#### 1.1 Type system & memory — ✅ Done
 - 🔴 Stack vs heap; value vs reference semantics — aliasing is the silent one: two names, one object
 - ⚪ Boxing — where it happens silently (interfaces on structs, LINQ over value types)
 - ⚪ `struct` / `readonly struct` / `ref struct`; defensive copies — know that `ref struct` is stack-only and why `Span<T>` needs it; you won't write one
@@ -34,34 +34,34 @@ A ⚪ line is one paragraph and one sentence written in your own words. That's i
   - 🔎 In your code: `BaseEntity<TId>` overrides **neither** `Equals` nor `GetHashCode`, and its constructor assigns a fresh `Guid.CreateVersion7()` to every instance — so the `HashSet<Domain.Property>` in `AddSelectedPropertiesRequest` falls back to reference equality and deduplicates nothing
   - 🔎 Also in your code: `Entity` in the same file (`Domain/Common/Contracts/BaseEntity.cs`) is a full textbook implementation — `Equals` + `GetHashCode` + `==`/`!=` + the `IsTransient()` guard. It is **dead code**, nothing derives from it. Read it as the reference implementation, and work out why the transient guard has to be there
 
-#### 1.2 Delegates, lambdas, closures
+#### 1.2 Delegates, lambdas, closures — ✅ Done
 - ⚪ Delegates as types; multicast; the invocation list
 - ⚪ `Func` / `Action` / `Predicate`
 - 🔴 Closures: capture by reference not by value; the loop-variable trap (the display class and its cost is ⚪ — the capture semantics are not)
 - 🔴 **Expression trees vs delegates** — why EF's `Where(x => ...)` is an `Expression`, not a `Func`
   - 🔎 In your code: the commit `project plan activation fix the query, projection now in memory`
 
-#### 1.3 Generics & variance
+#### 1.3 Generics & variance — ✅ Done
 - 🔴 Constraints: `class` / `struct` / `new()` / `notnull` — you write generic handlers and repositories, so you choose these
 - ⚪ Covariance and contravariance (`out` / `in`) — enough to know why `IEnumerable<T>` is covariant and `List<T>` isn't. Getting it wrong doesn't compile
 - ⚪ Type inference; open vs closed generics
 - 🔴 How the DI container resolves `IEnumerable<IHandler>` — you depend on this, and a handler that isn't registered fails as "nothing happened"
   - 🔎 In your code: the marker interfaces in `DataSynchronizationWithDari`
 
-#### 1.4 Records, tuples, pattern matching
+#### 1.4 Records, tuples, pattern matching — ✅ Done
 - 🔴 `record` vs `record struct`; generated value equality; `with`; deconstruction — value equality is silent when you didn't want it
 - 🔴 Why records are excellent for requests/DTOs and dangerous for entities
 - ⚪ `ValueTuple` vs `Tuple`; named elements
 - ⚪ Property patterns, `is { Count: > 0 }`, switch expressions — syntax. **Except exhaustiveness**, which is 🔴: a switch expression that silently falls through to an unhandled case is a runtime surprise
 
-#### 1.5 Operators & conversion semantics
+#### 1.5 Operators & conversion semantics — ✅ Done
 - 🔴 Precedence traps: `??` against `+` and against `?:`
   - 🔎 In your code: `DescriptionEn ?? "" + "\n\n" + DescriptionAr` — the Arabic description is silently dropped
 - ⚪ Compound assignment semantics and the implicit conversions inside them
 - 🔴 `implicit` / `explicit` operator overloading — an implicit conversion is invisible at the call site, which is exactly why it needs to be deliberate
   - 🔎 In your code: this is what makes `return errors;` compile in your `Result` type
 
-#### 1.6 Collections & LINQ semantics
+#### 1.6 Collections & LINQ semantics — ✅ Done
 > The whole topic is 🔴 except the last line. Every item here fails silently, and every one of them has already produced a bug in your code.
 - 🔴 Deferred vs immediate execution; the multiple-enumeration problem
 - 🔴 `IEnumerable` vs `IQueryable` — the moment a query stops being a query and starts being a loop over the whole table
@@ -71,29 +71,29 @@ A ⚪ line is one paragraph and one sentence written in your own words. That's i
   - 🔎 In your code: the `FirstOrDefault(...).X` pattern, recurring from August 2025 to today
 
 #### 1.7 Exceptions
-- 🔴 When to throw vs when to return a `Result` — a decision you make in every handler (the *cost* of an exception is ⚪)
-- ⚪ `using` / `IDisposable` / `IAsyncDisposable`; dispose ordering
+- 🔴 When to throw vs when to return a `Result` — a decision you make in every handler (the *cost* of an exception is ⚪)✅ Done
+- ⚪ `using` / `IDisposable` / `IAsyncDisposable`; dispose ordering✅ Done
 - ⚪ Exception filters (`when`)
 - 🔴 Exceptions in `async void` and unobserved tasks — these disappear, and a swallowed failure in a background job is invisible until the data is wrong
 
 #### 1.8 OOP — inheritance & polymorphism
 > Numbered last, studied second. It sits on 1.1 (reference semantics) and everything else in this scope leans on it.
 
-**Inheritance mechanics**
+**Inheritance mechanics** ✅ Done
 - ⚪ Base and derived; what a derived object actually is in memory
 - 🔴 Constructor chaining: `base(...)`, and the exact order of field initializers vs constructor bodies
 - 🔴 **Calling a virtual method from a constructor** — the classic trap: the override runs before the derived fields are initialized
 - 🔴 Access modifiers as a design decision: `private` / `protected` / `internal` / `private protected` — what each one says about who is allowed to extend you
 - ⚪ `sealed`, and why "sealed until there's a reason" is a defensible default
 
-**Polymorphism**
+**Polymorphism** ✅ Done
 - 🔴 `virtual` / `override` / `abstract` / `new` — and what each does **at the call site**, not in the declaration
 - 🔴 Method hiding (`new`) vs overriding: the same call, two different methods, decided by the *declared* type — the definition of a silent bug
 - ⚪ Virtual dispatch: how the runtime picks the implementation, and what it costs
 - 🔴 Overload resolution (compile time) vs override resolution (run time) — the difference that explains most "why did it call that one" bugs
 - 🔴 The `object` virtuals: `ToString` / `Equals` / `GetHashCode` — overriding them is polymorphism, and 1.1 is where it bites
 
-**Abstract classes vs interfaces**
+**Abstract classes vs interfaces** ✅ Done
 - 🔴 What only an abstract class can do (state, constructors, protected members, a partial implementation)
 - 🔴 What only an interface can do (multiple, variance, structural role)
 - ⚪ Explicit interface implementation, and why you'd hide a member from the class's own API
@@ -230,12 +230,12 @@ A ⚪ line is one paragraph and one sentence written in your own words. That's i
 
 > Not a standalone scope — it attaches to the project from day one.
 
-#### 5.1 Foundations
+#### 5.1 Foundations — ✅ Done
 - ⚪ Test types: unit / integration / contract / end-to-end — what each one buys
 - ⚪ Arrange-Act-Assert; one behaviour per test; naming
 - 🔴 What is worth testing (business rules, boundaries) and what isn't — the judgement call that decides whether a test suite is an asset or a tax
 
-#### 5.2 Unit testing
+#### 5.2 Unit testing — ✅ Done
 - ⚪ xUnit: `Fact` / `Theory` / `InlineData` / `MemberData`; fixtures; collection fixtures
 - ⚪ FluentAssertions
 - 🔴 Test doubles: stub vs mock vs fake (NSubstitute / Moq) — mock the wrong thing and the test passes forever regardless of the code
@@ -312,15 +312,15 @@ Five blocks. Inside a block the order matters. Between blocks it matters more.
 
 | # | Topic | The project move |
 |---|---|---|
-| 1 | **1.1** Type system & memory | Write a value type and a reference type that behave differently on purpose. Override `Equals`/`GetHashCode` and put both in a `HashSet` |
+| 1 | **1.1** Type system & memory — ✅ Done | Write a value type and a reference type that behave differently on purpose. Override `Equals`/`GetHashCode` and put both in a `HashSet` |
 | 2 | **1.8** OOP — inheritance & polymorphism | Build a small template-method base class with two derived classes. Then write the `new` vs `override` pair and call both through a base reference. Then call a virtual method from a constructor and watch it read an uninitialized field |
-| 3 | **1.2** Delegates, lambdas, closures | Write the loop-variable capture bug on purpose, then fix it. Build one `Expression<Func<T,bool>>` by hand |
-| 4 | **1.6** Collections & LINQ semantics | Enumerate one `IEnumerable` twice and watch it re-run. Write `Except` / `DistinctBy` with a key selector and prove what "distinct" kept |
-| 5 | **1.4** Records, tuples, pattern matching | Convert your DTOs to records; try to make an entity a record and write down why it goes wrong |
-| 6 | **5.1** Testing foundations | The project gets a test project — now, while it's small. Three tests, AAA, named properly |
-| 7 | **1.3** Generics & variance | A generic repository or handler with constraints. Make one `IEnumerable<T>` assignment compile and the `List<T>` one fail |
-| 8 | **5.2** Unit testing | xUnit `Theory`, one fake, one stub. Test the logic from steps 1–7 |
-| 9 | **1.5** Operators & conversion semantics | Build a tiny `Result<T>` with an implicit operator, so `return errors;` compiles for you too |
+| 3 | **1.2** Delegates, lambdas, closures — ✅ Done | Write the loop-variable capture bug on purpose, then fix it. Build one `Expression<Func<T,bool>>` by hand |
+| 4 | **1.6** Collections & LINQ semantics — ✅ Done | Enumerate one `IEnumerable` twice and watch it re-run. Write `Except` / `DistinctBy` with a key selector and prove what "distinct" kept |
+| 5 | **1.4** Records, tuples, pattern matching — ✅ Done | Convert your DTOs to records; try to make an entity a record and write down why it goes wrong |
+| 6 | **5.1** Testing foundations — ✅ Done | The project gets a test project — now, while it's small. Three tests, AAA, named properly |
+| 7 | **1.3** Generics & variance — ✅ Done | A generic repository or handler with constraints. Make one `IEnumerable<T>` assignment compile and the `List<T>` one fail |
+| 8 | **5.2** Unit testing — ✅ Done | xUnit `Theory`, one fake, one stub. Test the logic from steps 1–7 |
+| 9 | **1.5** Operators & conversion semantics — ✅ Done | Build a tiny `Result<T>` with an implicit operator, so `return errors;` compiles for you too |
 | 10 | **1.7** Exceptions | Decide in writing: which failures throw, which return a `Result` — and apply it across the project. Give the project its own exception hierarchy, deriving properly |
 
 **Block A checkpoint — two things, both concrete:**
