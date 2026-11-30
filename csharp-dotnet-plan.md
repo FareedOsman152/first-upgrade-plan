@@ -70,7 +70,7 @@ A ⚪ line is one paragraph and one sentence written in your own words. That's i
 - ⚪ Complexity of `List` / `HashSet` / `Dictionary` and when to reach for each
   - 🔎 In your code: the `FirstOrDefault(...).X` pattern, recurring from August 2025 to today
 
-#### 1.7 Exceptions
+#### 1.7 Exceptions — ✅ Done
 - 🔴 When to throw vs when to return a `Result` — a decision you make in every handler (the *cost* of an exception is ⚪)✅ Done
 - ⚪ `using` / `IDisposable` / `IAsyncDisposable`; dispose ordering✅ Done
 - ⚪ Exception filters (`when`)
@@ -321,7 +321,7 @@ Five blocks. Inside a block the order matters. Between blocks it matters more.
 | 7 | **1.3** Generics & variance — ✅ Done | A generic repository or handler with constraints. Make one `IEnumerable<T>` assignment compile and the `List<T>` one fail |
 | 8 | **5.2** Unit testing — ✅ Done | xUnit `Theory`, one fake, one stub. Test the logic from steps 1–7 |
 | 9 | **1.5** Operators & conversion semantics — ✅ Done | Build a tiny `Result<T>` with an implicit operator, so `return errors;` compiles for you too |
-| 10 | **1.7** Exceptions | Decide in writing: which failures throw, which return a `Result` — and apply it across the project. Give the project its own exception hierarchy, deriving properly |
+| 10 | **1.7** Exceptions — ✅ Done | Decide in writing: which failures throw, which return a `Result` — and apply it across the project. Give the project its own exception hierarchy, deriving properly |
 
 **Block A checkpoint — two things, both concrete:**
 1. Explain why the `HashSet<Property>` in `AddSelectedPropertiesRequest` deduplicates nothing, and fix it correctly.
