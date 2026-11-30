@@ -76,7 +76,7 @@ A ⚪ line is one paragraph and one sentence written in your own words. That's i
 - ⚪ Exception filters (`when`)
 - 🔴 Exceptions in `async void` and unobserved tasks — these disappear, and a swallowed failure in a background job is invisible until the data is wrong
 
-#### 1.8 OOP — inheritance & polymorphism
+#### 1.8 OOP — inheritance & polymorphism — ✅ Done
 > Numbered last, studied second. It sits on 1.1 (reference semantics) and everything else in this scope leans on it.
 
 **Inheritance mechanics** ✅ Done
@@ -313,7 +313,7 @@ Five blocks. Inside a block the order matters. Between blocks it matters more.
 | # | Topic | The project move |
 |---|---|---|
 | 1 | **1.1** Type system & memory — ✅ Done | Write a value type and a reference type that behave differently on purpose. Override `Equals`/`GetHashCode` and put both in a `HashSet` |
-| 2 | **1.8** OOP — inheritance & polymorphism | Build a small template-method base class with two derived classes. Then write the `new` vs `override` pair and call both through a base reference. Then call a virtual method from a constructor and watch it read an uninitialized field |
+| 2 | **1.8** OOP — inheritance & polymorphism — ✅ Done | Build a small template-method base class with two derived classes. Then write the `new` vs `override` pair and call both through a base reference. Then call a virtual method from a constructor and watch it read an uninitialized field |
 | 3 | **1.2** Delegates, lambdas, closures — ✅ Done | Write the loop-variable capture bug on purpose, then fix it. Build one `Expression<Func<T,bool>>` by hand |
 | 4 | **1.6** Collections & LINQ semantics — ✅ Done | Enumerate one `IEnumerable` twice and watch it re-run. Write `Except` / `DistinctBy` with a key selector and prove what "distinct" kept |
 | 5 | **1.4** Records, tuples, pattern matching — ✅ Done | Convert your DTOs to records; try to make an entity a record and write down why it goes wrong |
